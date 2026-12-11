@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 
 function Posts() {
   const [posts, setPosts] = useState([]);
@@ -7,6 +7,8 @@ function Posts() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [fetchCount, setFetchCount] = useState(0);
+
+  const searchInput = useRef(null);
 
   useEffect(() => {
     if (fetchCount === 0) return;
@@ -16,18 +18,17 @@ function Posts() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts"
-        );
+        const response = await fetch("/posts");
 
         if (!response.ok) {
           throw new Error("Unable to fetch posts");
         }
 
         const data = await response.json();
-        setPosts(data);
+        setPosts(data.posts);
       } catch (err) {
-        setError(err.message);
+        console.log("Fetch Error:", err);
+        setError("Failed to fetch posts. Please check your connection.");
       } finally {
         setLoading(false);
       }
@@ -46,6 +47,7 @@ function Posts() {
     <div>
       <div className="mb-6 rounded-xl bg-white p-6 shadow">
         <h2 className="text-2xl font-bold text-gray-800">All Posts</h2>
+
         <p className="mt-2 text-gray-500">
           Click the button to fetch posts from API.
         </p>
@@ -56,6 +58,17 @@ function Posts() {
           className="mt-4 rounded-lg bg-primary px-5 py-3 text-white hover:bg-blue-700 disabled:bg-gray-400"
         >
           {loading ? "Loading..." : "Fetch Posts"}
+        </button>
+
+        <button
+          onClick={() => {
+            if (searchInput.current) {
+              searchInput.current.focus();
+            }
+          }}
+          className="ml-3 rounded-lg bg-green-600 px-5 py-3 text-white"
+        >
+          Focus Search
         </button>
       </div>
 
@@ -84,6 +97,7 @@ function Posts() {
           </div>
 
           <input
+            ref={searchInput}
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
