@@ -1,0 +1,44 @@
+﻿body {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.app {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.navbar {
+  background: #2563eb;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.navbar h2 {
+  margin: 0;
+}
+
+.panel {
+  background: white;
+  padding: 30px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #cbd5e1;
+}
+
+button {
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  margin: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
